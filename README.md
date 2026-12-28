@@ -1,5 +1,7 @@
 # Império Digital — Aberto
 
+![Logo Império Digital](logo-imperio-digital.webp)
+
 Estúdio independente de apps e ferramentas gratuitas em português. Código aberto, sem propaganda, sem mensalidade. Para autônomos, pequenos negócios e famílias brasileiras.
 
 Este repositório reúne o catálogo de código/conteúdo aberto analisado pela Império Digital e protótipos originais em pt-BR: jogos sem propaganda, templates para negócio local, bots Telegram, extensões, cursos livres e ferramentas para pequenos negócios.
