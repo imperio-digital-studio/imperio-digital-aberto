@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forca pt-BR — Império Digital</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#101828;color:#fff;text-align:center;margin:0;padding:24px}
+#palavra{font-size:2.2rem;letter-spacing:.15em;margin:20px 0}
+#forca{font-size:4rem;min-height:5rem}
+button{font-size:1.1rem;margin:3px;padding:10px 13px;border:0;border-radius:8px;cursor:pointer}
+button:disabled{opacity:.35}
+#novo{background:#f5b301;font-weight:700}
+</style></head><body>
+<h1>Forca — Império Digital</h1>
+<div id="forca">🙂</div>
+<p id="dica"></p><div id="palavra"></div><p id="msg"></p>
+<div id="letras"></div>
+<p><button id="novo">Nova palavra</button></p>
+<script src="game.js"></script>
+<script>
+const rostos=["🙂","😐","😟","😨","😱","💀","☠️"];
+let jogo;
+function desenhar(){
+  document.getElementById("dica").textContent="Dica: "+jogo.dica+" · Erros: "+jogo.erros+"/"+jogo.maxErros;
+  document.getElementById("palavra").textContent=jogo.exibicao();
+  document.getElementById("forca").textContent=rostos[Math.min(jogo.erros,rostos.length-1)];
+  document.querySelectorAll("#letras button").forEach(b=>b.disabled=jogo.tentadas.includes(b.textContent)||jogo.status()!=="jogando");
+  const m=document.getElementById("msg");
+  m.textContent=jogo.status()==="venceu"?"Você venceu! 🎉":jogo.status()==="perdeu"?"Fim! Era "+jogo.revelar():"";
+}
+function novo(){
+  jogo=criarJogo(sortear());
+  const div=document.getElementById("letras");div.innerHTML="";
+  for(const l of "ABCDEFGHIJKLMNOPQRSTUVWXYZ"){
+    const b=document.createElement("button");b.textContent=l;
+    b.onclick=()=>{jogo.chutar(l);desenhar();};div.appendChild(b);
+  }
+  desenhar();
+}
+document.getElementById("novo").onclick=novo;
+document.addEventListener("keydown",e=>{if(/^[a-zA-Z]$/.test(e.key)){jogo.chutar(e.key);desenhar();}});
+novo();
+</script></body></html>

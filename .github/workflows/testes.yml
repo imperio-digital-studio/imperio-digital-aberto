@@ -1,0 +1,23 @@
+name: testes
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Testes JavaScript dos protótipos
+        run: |
+          set -e
+          for t in prototipos/*/test.js; do echo "== $t"; (cd "$(dirname "$t")" && node test.js); done
+      - name: Testes Python dos bots e curso
+        run: |
+          set -e
+          for d in bot-telegram bot-pizzaria bot-barbearia curso-python; do echo "== $d"; (cd "prototipos/$d" && python3 -m unittest discover -v); done
+      - name: Teste QR WhatsApp
+        run: |
+          pip install -q "qrcode[pil]"
+          cd prototipos/qr-whatsapp && python3 teste.py

@@ -1,0 +1,1 @@
+{"action":{"default_popup":"popup.html","default_title":"Foco Império Digital"},"default_locale":"pt_BR","description":"Modo foco e leitura em português: esconde distrações e deixa o texto confortável.","host_permissions":[],"manifest_version":3,"name":"Foco Império Digital","permissions":["activeTab","scripting","storage"],"version":"0.1.0"}

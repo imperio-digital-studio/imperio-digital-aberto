@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cardápio Digital — Sabor da Casa | Império Digital</title>
+<meta name="description" content="Cardápio digital com pedido pelo WhatsApp. Template original Império Digital.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topo">
+  <p class="marca">Império Digital</p>
+  <h1>Sabor da Casa</h1>
+  <p class="sub">Marmitas e lanches · Seg a Sáb, 10h às 22h</p>
+  <nav class="categorias" aria-label="Categorias do cardápio">
+    <a href="#pratos">Pratos</a>
+    <a href="#lanches">Lanches</a>
+    <a href="#bebidas">Bebidas</a>
+    <a href="#sobremesas">Sobremesas</a>
+  </nav>
+</header>
+
+<main>
+  <section id="pratos"><h2>Pratos</h2><div class="grade" data-categoria="Pratos"></div></section>
+  <section id="lanches"><h2>Lanches</h2><div class="grade" data-categoria="Lanches"></div></section>
+  <section id="bebidas"><h2>Bebidas</h2><div class="grade" data-categoria="Bebidas"></div></section>
+  <section id="sobremesas"><h2>Sobremesas</h2><div class="grade" data-categoria="Sobremesas"></div></section>
+</main>
+
+<footer>
+  <p>Preços e itens de exemplo — trocar pelos da loja antes de usar.</p>
+  <p>Template original Império Digital · pedido enviado pelo WhatsApp da loja.</p>
+</footer>
+
+<div class="barra-pedido" id="barra" hidden>
+  <span id="resumo">0 itens · R$ 0,00</span>
+  <a id="enviar" href="#" target="_blank" rel="noopener">Enviar pedido no WhatsApp</a>
+</div>
+
+<script src="cart.js"></script>
+<script>
+// ===== CONFIGURAÇÃO DA LOJA (trocar antes de usar) =====
+var TELEFONE_LOJA = "5511999999999"; // DDI+DDD+número, só dígitos
+var NOME_LOJA = "Sabor da Casa";
+
+var CARDAPIO = [
+  { id: "marmita-frango", categoria: "Pratos", nome: "Marmita de frango grelhado", descricao: "Arroz, feijão, frango grelhado, legumes e salada.", preco: 22.90 },
+  { id: "marmita-carne", categoria: "Pratos", nome: "Marmita de carne moída", descricao: "Arroz, feijão, carne moída, purê e couve refogada.", preco: 24.90 },
+  { id: "feijoada", categoria: "Pratos", nome: "Feijoada completa (sábado)", descricao: "Feijoada, arroz, couve, farofa e laranja.", preco: 34.90 },
+  { id: "x-salada", categoria: "Lanches", nome: "X-salada artesanal", descricao: "Pão brioche, hambúrguer 150g, queijo, alface e tomate.", preco: 26.90 },
+  { id: "x-bacon", categoria: "Lanches", nome: "X-bacon da casa", descricao: "Hambúrguer 150g, bacon crocante, queijo e maionese da casa.", preco: 29.90 },
+  { id: "batata", categoria: "Lanches", nome: "Batata frita com cheddar", descricao: "Porção grande com cheddar cremoso e bacon bits.", preco: 19.90 },
+  { id: "suco", categoria: "Bebidas", nome: "Suco natural 500ml", descricao: "Laranja, maracujá ou abacaxi com hortelã.", preco: 9.90 },
+  { id: "refri", categoria: "Bebidas", nome: "Refrigerante lata 350ml", descricao: "Consulte os sabores disponíveis.", preco: 6.50 },
+  { id: "pudim", categoria: "Sobremesas", nome: "Pudim de leite condensado", descricao: "Fatia generosa com calda de caramelo.", preco: 11.90 },
+  { id: "bolo-pote", categoria: "Sobremesas", nome: "Bolo de pote de chocolate", descricao: "Camadas de bolo e brigadeiro cremoso.", preco: 13.90 }
+];
+
+var carrinho = CardapioCart.criarCarrinho();
+
+function atualizarBarra() {
+  var qtd = CardapioCart.quantidade(carrinho);
+  var barra = document.getElementById("barra");
+  barra.hidden = qtd === 0;
+  document.getElementById("resumo").textContent =
+    qtd + (qtd === 1 ? " item" : " itens") + " · " + CardapioCart.moeda(CardapioCart.total(carrinho));
+  var link = CardapioCart.linkWhatsApp(carrinho, TELEFONE_LOJA, NOME_LOJA);
+  if (link) document.getElementById("enviar").href = link;
+  document.querySelectorAll("[data-qtd]").forEach(function (el) {
+    var linha = carrinho[el.dataset.qtd];
+    el.textContent = linha ? linha.qtd : 0;
+  });
+}
+
+CARDAPIO.forEach(function (item) {
+  var grade = document.querySelector('[data-categoria="' + item.categoria + '"]');
+  var card = document.createElement("article");
+  card.className = "item";
+  card.innerHTML =
+    "<h3></h3><p class='desc'></p>" +
+    "<div class='linha'><strong class='preco'></strong>" +
+    "<span class='contador'>" +
+    "<button type='button' aria-label='Diminuir'>−</button>" +
+    "<span data-qtd='" + item.id + "'>0</span>" +
+    "<button type='button' aria-label='Adicionar'>+</button></span></div>";
+  card.querySelector("h3").textContent = item.nome;
+  card.querySelector(".desc").textContent = item.descricao;
+  card.querySelector(".preco").textContent = CardapioCart.moeda(item.preco);
+  var botoes = card.querySelectorAll("button");
+  botoes[0].addEventListener("click", function () { CardapioCart.remover(carrinho, item.id); atualizarBarra(); });
+  botoes[1].addEventListener("click", function () { CardapioCart.adicionar(carrinho, item); atualizarBarra(); });
+  grade.appendChild(card);
+});
+
+atualizarBarra();
+</script>
+</body>
+</html>

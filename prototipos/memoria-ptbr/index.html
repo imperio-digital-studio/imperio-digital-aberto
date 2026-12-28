@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jogo da Memória — Império Digital</title>
+<style>
+  body{font-family:system-ui,sans-serif;text-align:center;background:#101828;color:#fff;margin:0;padding:16px}
+  #grade{display:grid;grid-template-columns:repeat(4,72px);gap:10px;justify-content:center;margin:16px auto}
+  .carta{height:72px;font-size:34px;border:0;border-radius:12px;background:#f5b301;color:#101828;cursor:pointer}
+  .carta.achada{background:#2e7d32;color:#fff;cursor:default}
+  #novo{padding:10px 18px;border:0;border-radius:8px;font-size:16px;cursor:pointer}
+</style>
+</head>
+<body>
+<h1>🧠 Jogo da Memória</h1>
+<p id="status">Ache os 8 pares!</p>
+<div id="grade"></div>
+<button id="novo">Novo jogo</button>
+<p><small>Império Digital · grátis · sem propaganda</small></p>
+<script src="game.js"></script>
+</body>
+</html>

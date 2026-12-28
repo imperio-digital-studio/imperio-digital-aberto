@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gerador de link WhatsApp — Império Digital</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;background:#f4f6f4;color:#14201a}
+main{max-width:520px;margin:auto;padding:24px 16px}
+.card{background:#fff;border-radius:16px;padding:20px;box-shadow:0 2px 12px #0002}
+label{display:block;font-weight:600;margin:14px 0 6px}
+input,textarea{width:100%;box-sizing:border-box;padding:12px;border:1px solid #bbb;border-radius:10px;font-size:16px}
+button{width:100%;padding:14px;margin-top:16px;border:0;border-radius:10px;background:#1faa55;color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+#saida{word-break:break-all;background:#eef7f0;padding:12px;border-radius:10px;margin-top:16px;display:none}
+#erro{color:#b00020;margin-top:10px}
+small{color:#555}
+</style>
+</head>
+<body>
+<main><div class="card">
+<h1>💬 Link do WhatsApp</h1>
+<p>Monte o link pronto do seu negócio. Para o QR Code impresso, rode <code>gerar_qr.py</code> (acompanha este pacote).</p>
+<label for="tel">Telefone com DDD</label>
+<input id="tel" inputmode="tel" placeholder="(11) 98765-4321">
+<label for="msg">Mensagem pronta (opcional)</label>
+<textarea id="msg" rows="3" placeholder="Olá! Quero um orçamento."></textarea>
+<button id="gerar">Gerar link</button>
+<div id="erro"></div>
+<div id="saida"></div>
+<button id="copiar" style="display:none;background:#14201a">Copiar link</button>
+<p><small>Império Digital — nada é enviado para servidor; tudo acontece no seu aparelho.</small></p>
+</div></main>
+<script>
+// Mesma lógica original de gerar_qr.py, reescrita para o navegador.
+function normalizar(bruto){
+  let d=(bruto||'').replace(/\D/g,'');
+  if(d.startsWith('0')) d=d.slice(1);
+  if(d.length===10||d.length===11) d='55'+d;
+  if(![12,13].includes(d.length)||!d.startsWith('55')) throw new Error('Telefone inválido: informe DDD + número.');
+  if(d[2]==='0') throw new Error('DDD inválido.');
+  const numero=d.slice(4);
+  if(numero.length===9&&!numero.startsWith('9')) throw new Error('Celular de 9 dígitos deve começar com 9.');
+  return d;
+}
+let linkAtual='';
+document.getElementById('gerar').onclick=()=>{
+  const erro=document.getElementById('erro'), saida=document.getElementById('saida'), copiar=document.getElementById('copiar');
+  erro.textContent='';
+  try{
+    const numero=normalizar(document.getElementById('tel').value);
+    const msg=document.getElementById('msg').value.trim();
+    linkAtual='https://wa.me/'+numero+(msg?'?text='+encodeURIComponent(msg):'');
+    saida.textContent=linkAtual; saida.style.display='block'; copiar.style.display='block';
+  }catch(e){ erro.textContent=e.message; saida.style.display='none'; copiar.style.display='none'; }
+};
+document.getElementById('copiar').onclick=async()=>{
+  await navigator.clipboard.writeText(linkAtual);
+  document.getElementById('copiar').textContent='Copiado ✓';
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+*{box-sizing:border-box}body{font-family:system-ui,Arial,sans-serif;margin:0;background:#f4f6f8;color:#17202a}
+main{max-width:640px;margin:0 auto;padding:20px}h1{margin-bottom:4px}.sub{color:#555}
+label{display:block;margin:12px 0;font-weight:600}input{display:block;width:100%;padding:12px;margin-top:4px;border:1px solid #bbb;border-radius:8px;font-size:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}@media(max-width:520px){.grid{grid-template-columns:1fr}}
+#resultado{background:#fff;border-radius:12px;padding:16px;margin:16px 0;white-space:pre-line;line-height:1.6}
+#resultado strong{font-size:1.3em}button{width:100%;padding:14px;border:0;border-radius:10px;background:#146c2e;color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+footer{text-align:center;color:#777;margin:20px}#aviso{text-align:center;color:#146c2e}

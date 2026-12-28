@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Pomodoro Império Digital</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<main>
+  <h1>🍅 Pomodoro</h1>
+  <p class="marca">Império Digital</p>
+  <p id="fase" class="fase">Foco</p>
+  <p id="tempo" class="tempo">25:00</p>
+  <label class="tarefa">Tarefa
+    <input id="tarefa" type="text" maxlength="60" placeholder="No que você vai focar?">
+  </label>
+  <div class="botoes">
+    <button id="btn-iniciar">Iniciar</button>
+    <button id="btn-pausar" disabled>Pausar</button>
+    <button id="btn-pular">Pular</button>
+    <button id="btn-reiniciar">Reiniciar</button>
+  </div>
+  <p id="ciclos" class="ciclos">Ciclos de foco concluídos: 0</p>
+  <details>
+    <summary>Tempos (minutos)</summary>
+    <label>Foco <input id="cfg-foco" type="number" min="1" max="180" value="25"></label>
+    <label>Pausa curta <input id="cfg-curta" type="number" min="1" max="180" value="5"></label>
+    <label>Pausa longa <input id="cfg-longa" type="number" min="1" max="180" value="15"></label>
+    <button id="btn-salvar">Salvar tempos</button>
+  </details>
+</main>
+<script src="pomodoro.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

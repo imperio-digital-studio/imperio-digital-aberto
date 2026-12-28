@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2048 — Império Digital</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>2048</h1>
+      <p class="marca">Império Digital · sem propaganda</p>
+    </div>
+    <div class="placares">
+      <div class="placar"><span>Pontos</span><strong id="pontos">0</strong></div>
+      <div class="placar"><span>Recorde</span><strong id="recorde">0</strong></div>
+    </div>
+  </header>
+
+  <p class="como">Use as <strong>setas do teclado</strong>, deslize o dedo ou os botões.
+  Peças iguais somam. Chegue a <strong>2048</strong>!</p>
+
+  <div id="tabuleiro" role="grid" aria-label="Tabuleiro do jogo 2048"></div>
+  <p id="mensagem" role="status" aria-live="polite"></p>
+
+  <div class="controles">
+    <button id="novo" type="button">Novo jogo</button>
+    <div class="setas" aria-label="Mover peças">
+      <button type="button" data-dir="cima" aria-label="Mover para cima">↑</button>
+      <button type="button" data-dir="esquerda" aria-label="Mover para a esquerda">←</button>
+      <button type="button" data-dir="baixo" aria-label="Mover para baixo">↓</button>
+      <button type="button" data-dir="direita" aria-label="Mover para a direita">→</button>
+    </div>
+  </div>
+
+  <footer>Protótipo reescrito do zero a partir do conceito do jogo. Império Digital.</footer>
+</main>
+<script src="game.js"></script>
+<script>
+(function () {
+  var J = window.Jogo2048;
+  var tab = J.novoJogo();
+  var pontos = 0;
+  var recorde = Number(localStorage.getItem('imperio-2048-recorde') || 0);
+  var jaVenceu = false;
+  var elTab = document.getElementById('tabuleiro');
+  var elPontos = document.getElementById('pontos');
+  var elRecorde = document.getElementById('recorde');
+  var elMsg = document.getElementById('mensagem');
+
+  function desenhar() {
+    elTab.innerHTML = '';
+    tab.forEach(function (linha) {
+      linha.forEach(function (v) {
+        var casa = document.createElement('div');
+        casa.className = 'casa' + (v ? ' v' + Math.min(v, 2048) : '');
+        casa.textContent = v || '';
+        elTab.appendChild(casa);
+      });
+    });
+    elPontos.textContent = pontos;
+    elRecorde.textContent = recorde;
+  }
+
+  function jogar(direcao) {
+    var r = J.mover(tab, direcao);
+    if (!r.mudou) return;
+    pontos += r.pontos;
+    tab = J.adicionarPeca(r.tabuleiro) || r.tabuleiro;
+    if (pontos > recorde) {
+      recorde = pontos;
+      localStorage.setItem('imperio-2048-recorde', String(recorde));
+    }
+    if (!jaVenceu && J.venceu(tab)) {
+      jaVenceu = true;
+      elMsg.textContent = 'Você chegou a 2048! Continue jogando para bater o recorde.';
+    } else if (!J.temMovimento(tab)) {
+      elMsg.textContent = 'Fim de jogo! Pontos: ' + pontos + '. Toque em Novo jogo para tentar de novo.';
+    }
+    desenhar();
+  }
+
+  function novoJogo() {
+    tab = J.novoJogo();
+    pontos = 0;
+    jaVenceu = false;
+    elMsg.textContent = '';
+    desenhar();
+  }
+
+  var teclas = { ArrowLeft: 'esquerda', ArrowRight: 'direita', ArrowUp: 'cima', ArrowDown: 'baixo' };
+  document.addEventListener('keydown', function (e) {
+    if (teclas[e.key]) { e.preventDefault(); jogar(teclas[e.key]); }
+  });
+  document.querySelectorAll('[data-dir]').forEach(function (b) {
+    b.addEventListener('click', function () { jogar(b.dataset.dir); });
+  });
+  document.getElementById('novo').addEventListener('click', novoJogo);
+
+  var toqueX = 0, toqueY = 0;
+  elTab.addEventListener('touchstart', function (e) {
+    toqueX = e.touches[0].clientX; toqueY = e.touches[0].clientY;
+  }, { passive: true });
+  elTab.addEventListener('touchend', function (e) {
+    var dx = e.changedTouches[0].clientX - toqueX;
+    var dy = e.changedTouches[0].clientY - toqueY;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
+    jogar(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'direita' : 'esquerda') : (dy > 0 ? 'baixo' : 'cima'));
+  }, { passive: true });
+
+  desenhar();
+})();
+</script>
+</body>
+</html>

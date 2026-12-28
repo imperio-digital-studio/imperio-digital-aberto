@@ -1,0 +1,1 @@
+{"action":{"default_popup":"popup.html","default_title":"Pomodoro Império Digital"},"background":{"service_worker":"background.js"},"default_locale":"pt_BR","description":"Timer Pomodoro em português: foco, pausas e ciclos, sem conta e sem propaganda.","manifest_version":3,"name":"Pomodoro Império Digital","permissions":["alarms","notifications","storage"],"version":"0.1.0"}

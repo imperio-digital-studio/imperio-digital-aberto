@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cobrinha — Império Digital</title>
+<style>
+  body{font-family:system-ui,sans-serif;background:#111;color:#eee;text-align:center;margin:0;padding:16px}
+  canvas{background:#1c1c1c;border:2px solid #444;max-width:92vw;height:auto;touch-action:none}
+  button{font-size:20px;padding:10px 18px;margin:4px;border-radius:8px;border:0;background:#2e7d32;color:#fff}
+  .pad button{background:#333;width:64px;height:52px}
+</style>
+</head>
+<body>
+<h1>🐍 Cobrinha</h1>
+<p>Império Digital · Pontos: <b id="pontos">0</b> · Recorde: <b id="recorde">0</b></p>
+<canvas id="tela" width="400" height="400"></canvas>
+<p id="msg">Use as setas, WASD, deslize ou os botões.</p>
+<button id="novo">Novo jogo</button>
+<div class="pad">
+  <button data-d="cima">▲</button><br>
+  <button data-d="esquerda">◀</button><button data-d="baixo">▼</button><button data-d="direita">▶</button>
+</div>
+<script src="game.js"></script>
+<script>
+  var jogo, timer, recorde = +localStorage.getItem("cobrinha-recorde") || 0;
+  var ctx = document.getElementById("tela").getContext("2d");
+  document.getElementById("recorde").textContent = recorde;
+  function desenhar() {
+    var e = jogo.estado(), c = 20;
+    ctx.fillStyle = "#1c1c1c"; ctx.fillRect(0, 0, 400, 400);
+    if (e.comida) { ctx.fillStyle = "#e53935"; ctx.fillRect(e.comida.x*c+2, e.comida.y*c+2, c-4, c-4); }
+    e.cobra.forEach(function (p, i) {
+      ctx.fillStyle = i ? "#66bb6a" : "#a5d6a7";
+      ctx.fillRect(p.x*c+1, p.y*c+1, c-2, c-2);
+    });
+    document.getElementById("pontos").textContent = e.pontos;
+    if (!e.vivo) {
+      clearInterval(timer);
+      if (e.pontos > recorde) { recorde = e.pontos; localStorage.setItem("cobrinha-recorde", recorde); document.getElementById("recorde").textContent = recorde; }
+      document.getElementById("msg").textContent = e.venceu ? "Você venceu! 🏆" : "Fim de jogo! Toque em Novo jogo.";
+    }
+  }
+  function novo() {
+    jogo = Cobrinha.criarJogo();
+    document.getElementById("msg").textContent = "Use as setas, WASD, deslize ou os botões.";
+    clearInterval(timer);
+    timer = setInterval(function () { jogo.passo(); desenhar(); }, 140);
+    desenhar();
+  }
+  var teclas = { ArrowUp:"cima", ArrowDown:"baixo", ArrowLeft:"esquerda", ArrowRight:"direita",
+                 w:"cima", s:"baixo", a:"esquerda", d:"direita" };
+  document.addEventListener("keydown", function (ev) {
+    if (teclas[ev.key]) { jogo.mudarDirecao(teclas[ev.key]); ev.preventDefault(); }
+  });
+  document.querySelectorAll(".pad button").forEach(function (b) {
+    b.addEventListener("click", function () { jogo.mudarDirecao(b.dataset.d); });
+  });
+  var tx, ty, tela = document.getElementById("tela");
+  tela.addEventListener("touchstart", function (ev) { tx = ev.touches[0].clientX; ty = ev.touches[0].clientY; });
+  tela.addEventListener("touchend", function (ev) {
+    var dx = ev.changedTouches[0].clientX - tx, dy = ev.changedTouches[0].clientY - ty;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
+    jogo.mudarDirecao(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "direita" : "esquerda") : (dy > 0 ? "baixo" : "cima"));
+  });
+  document.getElementById("novo").addEventListener("click", novo);
+  novo();
+</script>
+</body>
+</html>

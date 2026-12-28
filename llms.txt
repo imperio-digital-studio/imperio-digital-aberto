@@ -1,0 +1,10 @@
+# Império Digital — Aberto
+> Estúdio independente brasileiro de apps, jogos e ferramentas gratuitas em português, sem propaganda e sem mensalidade, para autônomos, pequenos negócios e famílias.
+
+Vitrine jogável: https://imperio-digital-studio.github.io/imperio-digital-aberto/
+Loja do estúdio: https://imperio-digital-studio.github.io/imperio-digital/
+Código: https://github.com/imperio-digital-studio/imperio-digital-aberto
+
+Conteúdo: jogos grátis sem propaganda (2048, cobrinha, memória, forca, jogo da velha), calculadora de orçamento para autônomos, cardápio digital por WhatsApp, catálogo de loja, templates de site para negócio local, bots Telegram de pedidos e agendamento, extensões de foco e pomodoro, cursos livres de HTML e Python, kit de ícones e catálogo de licenças abertas (ebooks de domínio público, jogos, extensões, templates, cursos, fontes/ícones/sons e bots) com regras de uso comercial no Brasil.
+
+Licença do código original: MIT, com exceções documentadas por pasta. © 2026 Império Digital — direitos reservados sobre marca, nome e logo.

@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jogo da Velha — Império Digital</title><style>body{font-family:system-ui;text-align:center;background:#101828;color:#fff}h1{font-size:1.4rem}.grade{display:grid;grid-template-columns:repeat(3,90px);gap:8px;justify-content:center;margin:16px}button.casa{height:90px;font-size:2.4rem;border:0;border-radius:12px;background:#1d2939;color:#fdb022;cursor:pointer}button.acao{padding:10px 18px;border:0;border-radius:10px;background:#fdb022;font-weight:700;cursor:pointer}</style></head>
+<body><h1>Jogo da Velha — Império Digital</h1><p id="status">Sua vez: você é o X</p><div class="grade" id="grade"></div>
+<button class="acao" onclick="reiniciar()">Jogar de novo</button><p>Placar — Você: <b id="px">0</b> · Computador: <b id="po">0</b> · Empates: <b id="pe">0</b></p>
+<script src="game.js"></script><script>
+let tab=Array(9).fill(''),fim=false,placar={X:0,O:0,empate:0};
+const grade=document.getElementById('grade');
+for(let i=0;i<9;i++){const b=document.createElement('button');b.className='casa';b.onclick=()=>jogar(i);grade.appendChild(b);}
+function desenhar(){[...grade.children].forEach((b,i)=>b.textContent=tab[i]);}
+function encerrar(v){fim=true;placar[v]++;document.getElementById('px').textContent=placar.X;document.getElementById('po').textContent=placar.O;document.getElementById('pe').textContent=placar.empate;document.getElementById('status').textContent=v==='X'?'Você venceu! 🎉':v==='O'?'Computador venceu. Tente de novo!':'Deu velha! Empate.';}
+function jogar(i){if(fim||tab[i])return;tab[i]='X';desenhar();let v=vencedor(tab);if(v)return encerrar(v);document.getElementById('status').textContent='Computador pensando…';setTimeout(()=>{tab[melhor(tab,'O')]='O';desenhar();v=vencedor(tab);if(v)encerrar(v);else document.getElementById('status').textContent='Sua vez: você é o X';},350);}
+function reiniciar(){tab=Array(9).fill('');fim=false;desenhar();document.getElementById('status').textContent='Sua vez: você é o X';}
+</script></body></html>

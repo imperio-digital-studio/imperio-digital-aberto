@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de Orçamento de Serviço — Império Digital</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Calculadora de Orçamento</h1>
+  <p class="sub">Para autônomos e pequenos negócios. Grátis, sem cadastro, dados ficam no seu aparelho.</p>
+  <form id="form">
+    <label>Serviço <input id="servico" placeholder="Ex.: Pintura de quarto"></label>
+    <label>Cliente <input id="cliente" placeholder="Nome do cliente (opcional)"></label>
+    <div class="grid">
+      <label>Horas de trabalho <input id="horas" type="number" min="0" step="0.5" value="8"></label>
+      <label>Valor da hora (R$) <input id="valorHora" type="number" min="0" step="1" value="50"></label>
+      <label>Materiais (R$) <input id="materiais" type="number" min="0" step="0.01" value="0"></label>
+      <label>Deslocamento (km) <input id="deslocamentoKm" type="number" min="0" step="1" value="0"></label>
+      <label>Custo por km (R$) <input id="custoKm" type="number" min="0" step="0.1" value="1.5"></label>
+      <label>Taxa extra / urgência (%) <input id="taxaExtraPct" type="number" min="0" step="1" value="0"></label>
+      <label>Desconto (%) <input id="descontoPct" type="number" min="0" max="100" step="1" value="0"></label>
+      <label>Entrada (%) <input id="entradaPct" type="number" min="0" max="100" step="5" value="50"></label>
+    </div>
+    <label>Prazo <input id="prazo" placeholder="Ex.: 3 dias úteis"></label>
+  </form>
+  <section id="resultado" aria-live="polite"></section>
+  <button id="copiar" type="button">Copiar orçamento para enviar</button>
+  <p id="aviso"></p>
+  <footer>Império Digital</footer>
+</main>
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+* { box-sizing: border-box; font-family: system-ui, sans-serif; }
+body { width: 280px; margin: 0; padding: 16px; background: #171321; color: #f5f0ff; }
+h1 { margin: 0; font-size: 20px; text-align: center; }
+.marca { margin: 2px 0 10px; text-align: center; color: #b9a8e8; font-size: 12px; letter-spacing: 1px; }
+.fase { text-align: center; margin: 0; color: #ffd166; font-weight: 700; }
+.tempo { text-align: center; font-size: 52px; font-weight: 800; margin: 4px 0 12px; font-variant-numeric: tabular-nums; }
+label { display: block; font-size: 13px; margin: 8px 0; }
+input { width: 100%; padding: 8px; margin-top: 4px; border: 1px solid #4a3f73; border-radius: 8px; background: #241d3d; color: inherit; }
+.botoes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
+button { padding: 10px; border: 0; border-radius: 8px; background: #6c4bd8; color: #fff; font-weight: 700; cursor: pointer; }
+button:disabled { opacity: .45; cursor: default; }
+#btn-iniciar { background: #1f9d63; }
+.ciclos { text-align: center; font-size: 13px; color: #cfc4f5; }
+details label input { width: 80px; display: inline-block; margin-left: 8px; }
