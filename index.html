@@ -1,32 +1,129 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Império Digital — Jogos e ferramentas grátis em português, sem propaganda</title>
-<meta name="description" content="Jogos grátis sem propaganda e ferramentas para autônomos e pequenos negócios: 2048, cobrinha, memória, forca, calculadora de orçamento, cardápio digital por WhatsApp e mais. Império Digital, código aberto.">
+<title>Império Digital — Apps e jogos grátis em português, sem propaganda</title>
+<meta name="description" content="Loja Império Digital: jogos grátis sem propaganda e ferramentas para autônomos e pequenos negócios. 2048, cobrinha, memória, calculadora de orçamento, cardápio digital por WhatsApp e mais. Sem mensalidade, código aberto.">
 <style>
-:root{color-scheme:light dark}*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#062e22;color:#fff}
-header{padding:2.5rem 1.25rem 1rem;text-align:center}h1{margin:.2rem 0;font-size:2.2rem}.ouro{color:#f5c542}
-p.sub{opacity:.9;max-width:42rem;margin:.5rem auto}main{max-width:68rem;margin:auto;padding:1rem;display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:1rem}
-a.card{display:block;text-decoration:none;color:#fff;border-radius:1rem;padding:1.2rem;min-height:9rem}
-a.card h2{margin:0 0 .4rem;font-size:1.3rem}a.card p{margin:0;opacity:.92}
-footer{text-align:center;padding:2rem 1rem;opacity:.9}footer a{color:#f5c542}
+:root{--bg:#f4f6f5;--surface:#fff;--text:#12211b;--muted:#5b6b63;--verde:#063b2a;--verde2:#0a5c40;--ouro:#f5c542;--linha:#e3e8e5;--sombra:0 2px 10px rgba(6,59,42,.10)}
+body.escuro{--bg:#0c1713;--surface:#15241d;--text:#eef5f1;--muted:#a7bab0;--linha:#24382e;--sombra:0 2px 10px rgba(0,0,0,.45)}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text)}
+.topo{position:sticky;top:0;z-index:10;background:linear-gradient(135deg,var(--verde),var(--verde2));color:#fff;padding:.7rem 1rem;box-shadow:0 2px 12px rgba(0,0,0,.25)}
+.topo-linha{max-width:72rem;margin:auto;display:flex;align-items:center;gap:.7rem}
+.topo img{width:44px;height:44px;border-radius:12px}
+.marca{font-size:1.25rem;font-weight:800;line-height:1.05}.marca span{color:var(--ouro)}
+.marca small{display:block;font-size:.72rem;font-weight:600;opacity:.85}
+#tema{margin-left:auto;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:.45rem .9rem;font-weight:700;cursor:pointer}
+.busca{max-width:72rem;margin:.7rem auto 0;display:flex;align-items:center;gap:.5rem;background:#fff;border-radius:999px;padding:.65rem 1rem;box-shadow:var(--sombra)}
+.busca input{border:0;outline:0;flex:1;font-size:1rem;background:transparent;color:#12211b}
+.hero{max-width:72rem;margin:1rem auto 0;padding:0 1rem}
+.hero-card{background:linear-gradient(120deg,#063b2a,#0a7a52 60%,#0e9f6e);color:#fff;border-radius:1.4rem;padding:1.4rem;position:relative;overflow:hidden}
+.hero-card:after{content:"👑";position:absolute;right:.6rem;bottom:-1.2rem;font-size:7rem;opacity:.18}
+.hero-card h1{margin:.1rem 0 .4rem;font-size:1.7rem}.hero-card p{margin:0;max-width:34rem;opacity:.95}
+.selos{margin-top:.8rem;display:flex;gap:.45rem;flex-wrap:wrap}
+.selo{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);padding:.25rem .7rem;border-radius:999px;font-size:.8rem;font-weight:700}
+.selo.ouro{background:var(--ouro);color:#063b2a;border-color:var(--ouro)}
+.chips{max-width:72rem;margin:1rem auto 0;padding:0 1rem;display:flex;gap:.5rem;overflow-x:auto;scrollbar-width:none}
+.chip{white-space:nowrap;border:1px solid var(--linha);background:var(--surface);color:var(--text);border-radius:999px;padding:.5rem 1rem;font-weight:700;cursor:pointer}
+.chip.ativo{background:var(--verde2);color:#fff;border-color:var(--verde2)}
+h2.secao{max-width:72rem;margin:1.4rem auto .2rem;padding:0 1rem;font-size:1.25rem}
+p.secao-sub{max-width:72rem;margin:0 auto;padding:0 1rem;color:var(--muted)}
+main{max-width:72rem;margin:auto;padding:1rem;display:grid;grid-template-columns:repeat(auto-fill,minmax(16.5rem,1fr));gap:1rem}
+.card{background:var(--surface);border:1px solid var(--linha);border-radius:1.3rem;padding:1rem;box-shadow:var(--sombra);display:flex;flex-direction:column;gap:.55rem}
+.card-topo{display:flex;gap:.85rem;align-items:center}
+.icone{width:64px;height:64px;flex:0 0 64px;border-radius:18px;display:grid;place-items:center;font-size:2rem;color:#fff;box-shadow:inset 0 -8px 16px rgba(0,0,0,.18),0 4px 10px rgba(0,0,0,.18)}
+.card h3{margin:0;font-size:1.08rem;line-height:1.2}
+.cat{color:var(--muted);font-size:.85rem;margin-top:.15rem}
+.gratis{display:inline-block;background:#e7f6ee;color:#0a7a52;font-weight:800;font-size:.75rem;padding:.15rem .55rem;border-radius:999px;margin-top:.3rem}
+body.escuro .gratis{background:#123528;color:#5ee0a8}
+.card p{margin:0;color:var(--muted);font-size:.92rem;flex:1}
+.abrir{display:block;text-align:center;background:var(--verde2);color:#fff;text-decoration:none;font-weight:800;padding:.7rem;border-radius:999px}
+.abrir:active{transform:scale(.98)}
+.apoio{max-width:72rem;margin:1rem auto;padding:0 1rem}
+.apoio-card{background:var(--surface);border:2px solid var(--ouro);border-radius:1.4rem;padding:1.4rem;display:flex;gap:1.4rem;align-items:center;flex-wrap:wrap;box-shadow:var(--sombra)}
+.apoio-card img.qr{width:160px;height:160px;border-radius:1rem;background:#fff;padding:.5rem;border:1px solid var(--linha)}
+.apoio-card h2{margin:.1rem 0 .4rem}.apoio-card p{margin:.2rem 0;color:var(--muted);max-width:30rem}
+.botao-ouro{display:inline-block;margin-top:.7rem;background:var(--ouro);color:#063b2a;font-weight:900;padding:.75rem 1.5rem;border-radius:999px;text-decoration:none}
+footer{text-align:center;padding:2rem 1rem 2.5rem;color:var(--muted)}footer a{color:var(--verde2);font-weight:700}
+body.escuro footer a{color:#5ee0a8}
+#vazio{display:none;text-align:center;color:var(--muted);padding:2rem 1rem}
+@media(max-width:560px){main{grid-template-columns:1fr 1fr;padding:.8rem;gap:.7rem}.card{padding:.8rem}.icone{width:52px;height:52px;flex-basis:52px;font-size:1.6rem;border-radius:15px}.card h3{font-size:.98rem}.hero-card h1{font-size:1.4rem}.apoio-card{justify-content:center;text-align:center}.apoio-card p{margin-inline:auto}}
 </style></head><body>
-<header><img src="logo-imperio-digital.webp" alt="Logo Império Digital" width="120" height="120" style="border-radius:1.5rem"><h1>Império <span class="ouro">Digital</span></h1>
-<p class="sub">Jogos e ferramentas <strong>grátis em português, sem propaganda e sem mensalidade</strong> — para autônomos, pequenos negócios e famílias brasileiras. Toque e use, sem instalar nada.</p></header>
-<main>
-<a class="card" style="background:#0e7490" href="prototipos/2048-ptbr/index.html"><h2>2048 pt-BR</h2><p>Jogo de somar peças, sem propaganda.</p></a>
-<a class="card" style="background:#16a34a" href="prototipos/cobrinha-ptbr/index.html"><h2>Cobrinha</h2><p>Clássico da cobrinha no celular e no teclado.</p></a>
-<a class="card" style="background:#9333ea" href="prototipos/memoria-ptbr/index.html"><h2>Jogo da Memória</h2><p>8 pares, contador de jogadas, offline.</p></a>
-<a class="card" style="background:#ea580c" href="prototipos/forca-ptbr/index.html"><h2>Forca</h2><p>Palavras em português com dica.</p></a>
-<a class="card" style="background:#2563eb" href="prototipos/velha-ptbr/index.html"><h2>Jogo da Velha</h2><p>Contra o computador, placar na tela.</p></a>
-<a class="card" style="background:#0891b2" href="prototipos/calculadora-orcamento/index.html"><h2>Calculadora de Orçamento</h2><p>Mão de obra, materiais, entrada e texto pronto pro WhatsApp.</p></a>
-<a class="card" style="background:#dc2626" href="prototipos/cardapio-digital/index.html"><h2>Cardápio Digital</h2><p>Pedido montado e enviado pelo WhatsApp.</p></a>
-<a class="card" style="background:#db2777" href="prototipos/loja-catalogo/index.html"><h2>Catálogo de Loja</h2><p>Busca, carrinho e pedido por WhatsApp.</p></a>
-<a class="card" style="background:#059669" href="prototipos/qr-whatsapp/index.html"><h2>QR WhatsApp</h2><p>Link e QR pra cliente cair direto na conversa.</p></a>
-<a class="card" style="background:#ca8a04" href="prototipos/kit-icones/index.html"><h2>Kit de Ícones</h2><p>24 ícones SVG originais para site e loja.</p></a>
-<a class="card" style="background:#0f766e" href="prototipos/template-negocio-local/index.html"><h2>Template Negócio Local</h2><p>Site de uma página com WhatsApp, serviços e horários.</p></a>
-<a class="card" style="background:#7c3aed" href="prototipos/portfolio/index.html"><h2>Portfólio Freelancer</h2><p>Página de serviços com contato por WhatsApp.</p></a>
+<header class="topo">
+<div class="topo-linha"><img src="logo-imperio-digital.webp" alt="Logo Império Digital"><div class="marca">Império <span>Digital</span><small>Loja de apps grátis em português</small></div>
+<button id="tema" type="button" aria-label="Alternar tema claro e escuro">🌙 Escuro</button></div>
+<label class="busca">🔎 <input id="busca" type="search" placeholder="Buscar app ou jogo…" aria-label="Buscar app ou jogo"></label>
+</header>
+
+<section class="hero"><div class="hero-card">
+<h1>Apps e jogos grátis, sem propaganda 👑</h1>
+<p>Para autônomos, pequenos negócios e famílias brasileiras. Toque em <strong>Abrir</strong> e use na hora, sem instalar nada e sem mensalidade.</p>
+<div class="selos"><span class="selo ouro">100% grátis</span><span class="selo">Sem propaganda</span><span class="selo">Sem mensalidade</span><span class="selo">Código aberto</span></div>
+</div></section>
+
+<nav class="chips" aria-label="Categorias">
+<button class="chip ativo" data-cat="todos">Todos</button>
+<button class="chip" data-cat="jogos">🎮 Jogos</button>
+<button class="chip" data-cat="negocios">💼 Negócios</button>
+<button class="chip" data-cat="ferramentas">🛠️ Ferramentas</button>
+</nav>
+
+<h2 class="secao">Em destaque</h2>
+<p class="secao-sub">12 apps e jogos prontos para usar agora.</p>
+
+<main id="grade">
+<article class="card" data-cat="jogos" data-nome="2048 jogo somar peças"><div class="card-topo"><div class="icone" style="background:linear-gradient(145deg,#0e7490,#06b6d4)">🔢</div><div><h3>2048 pt-BR</h3><div class="cat">Jogos · Quebra-cabeça</div><span class="gratis">GRÁTIS</span></div></div><p>Jogo de somar peças, sem propaganda.</p><a class="abrir" href="prototipos/2048-ptbr/index.html">Abrir</a></article>
+
+<article class="card" data-cat="jogos" data-nome="cobrinha snake clássico"><div class="card-topo"><div class="icone" style="background:linear-gradient(145deg,#16a34a,#4ade80)">🐍</div><div><h3>Cobrinha</h3><div class="cat">Jogos · Clássico</div><span class="gratis">GRÁTIS</span></div></div><p>Clássico da cobrinha no celular e no teclado.</p><a class="abrir" href="prototipos/cobrinha-ptbr/index.html">Abrir</a></article>
+
+<article class="card" data-cat="jogos" data-nome="memória pares cartas"><div class="card-topo"><div class="icone" style="background:linear-gradient(145deg,#9333ea,#c084fc)">🧠</div><div><h3>Jogo da Memória</h3><div class="cat">Jogos · Família</div><span class="gratis">GRÁTIS</span></div></div><p>8 pares, contador de jogadas, funciona offline.</p><a class="abrir" href="prototipos/memoria-ptbr/index.html">Abrir</a></article>
+
+<article class="card" data-cat="jogos" data-nome="forca palavras português dica"><div class="card-topo"><div class="icone" style="background:linear-gradient(145deg,#ea580c,#fb923c)">✏️</div><div><h3>Forca</h3><div class="cat">Jogos · Palavras</div><span class="gratis">GRÁTIS</span></div></div><p>Palavras em português com dica.</p><a class="abrir" href="prototipos/forca-ptbr/index.html">Abrir</a></article>
+
+<article class="card" data-cat="jogos" data-nome="velha tic tac toe computador"><div class="card-topo"><div class="icone" style="background:linear-gradient(145deg,#2563eb,#60a5fa)">❌</div><div><h3>Jogo da Velha</h3><div class="cat">Jogos · Clássico</div><span class="gratis">GRÁTIS</span></div></div><p>Contra o computador, placar na tela.</p><a class="abrir" href="prototipos/velha-ptbr/index.html">Abrir</a></article>
+
+<article class="card" data-cat="negocios ferramentas" data-nome="calculadora orçamento mão de obra materiais whatsapp autônomo"><div class="card-topo"><div class="icone" style="background:linear-gradient(145deg,#0891b2,#22d3ee)">🧮</div><div><h3>Calculadora de Orçamento</h3><div class="cat">Negócios · Autônomos</div><span class="gratis">GRÁTIS</span></div></div><p>Mão de obra, materiais, entrada e texto pronto pro WhatsApp.</p><a class="abrir" href="prototipos/calculadora-orcamento/index.html">Abrir</a></article>
+
+<article class="card" data-cat="negocios" data-nome="cardápio digital pedido whatsapp lanchonete restaurante"><div class="card-topo"><div class="icone" style="background:linear-gradient(145deg,#dc2626,#f87171)">🍔</div><div><h3>Cardápio Digital</h3><div class="cat">Negócios · Comida</div><span class="gratis">GRÁTIS</span></div></div><p>Pedido montado e enviado pelo WhatsApp.</p><a class="abrir" href="prototipos/cardapio-digital/index.html">Abrir</a></article>
+
+<article class="card" data-cat="negocios" data-nome="catálogo loja carrinho pedido whatsapp vendas"><div class="card-topo"><div class="icone" style="background:linear-gradient(145deg,#db2777,#f472b6)">🛍️</div><div><h3>Catálogo de Loja</h3><div class="cat">Negócios · Vendas</div><span class="gratis">GRÁTIS</span></div></div><p>Busca, carrinho e pedido por WhatsApp.</p><a class="abrir" href="prototipos/loja-catalogo/index.html">Abrir</a></article>
+
+<article class="card" data-cat="ferramentas negocios" data-nome="qr whatsapp link conversa cliente"><div class="card-topo"><div class="icone" style="background:linear-gradient(145deg,#059669,#34d399)">💬</div><div><h3>QR WhatsApp</h3><div class="cat">Ferramentas · WhatsApp</div><span class="gratis">GRÁTIS</span></div></div><p>Link e QR pra cliente cair direto na conversa.</p><a class="abrir" href="prototipos/qr-whatsapp/index.html">Abrir</a></article>
+
+<article class="card" data-cat="ferramentas" data-nome="kit ícones svg site loja design"><div class="card-topo"><div class="icone" style="background:linear-gradient(145deg,#ca8a04,#facc15)">🎨</div><div><h3>Kit de Ícones</h3><div class="cat">Ferramentas · Design</div><span class="gratis">GRÁTIS</span></div></div><p>24 ícones SVG originais para site e loja.</p><a class="abrir" href="prototipos/kit-icones/index.html">Abrir</a></article>
+
+<article class="card" data-cat="negocios ferramentas" data-nome="template site negócio local serviços horários whatsapp"><div class="card-topo"><div class="icone" style="background:linear-gradient(145deg,#0f766e,#2dd4bf)">🏪</div><div><h3>Template Negócio Local</h3><div class="cat">Negócios · Site pronto</div><span class="gratis">GRÁTIS</span></div></div><p>Site de uma página com WhatsApp, serviços e horários.</p><a class="abrir" href="prototipos/template-negocio-local/index.html">Abrir</a></article>
+
+<article class="card" data-cat="negocios ferramentas" data-nome="portfólio freelancer serviços contato whatsapp"><div class="card-topo"><div class="icone" style="background:linear-gradient(145deg,#7c3aed,#a78bfa)">💼</div><div><h3>Portfólio Freelancer</h3><div class="cat">Negócios · Serviços</div><span class="gratis">GRÁTIS</span></div></div><p>Página de serviços com contato por WhatsApp.</p><a class="abrir" href="prototipos/portfolio/index.html">Abrir</a></article>
 </main>
-<section style="text-align:center;padding:1rem"><h2>Apoiar o app ❤️</h2><p>Grátis, sem propaganda e sem recurso bloqueado. Se ajudou, apoie a Império Digital com R$ 5, R$ 10 ou R$ 15.</p><p><a href="https://imperio-digital-studio.github.io/imperio-digital/" style="background:#f5c542;color:#062e22;padding:.8rem 1.4rem;border-radius:2rem;font-weight:700;text-decoration:none">Apoiar agora</a></p></section>
-<footer><p>Também no repositório: bots Telegram, extensões de foco e pomodoro, cursos livres e o catálogo de licenças abertas.</p>
+<p id="vazio">Nenhum app encontrado. Tente outra palavra. 🔎</p>
+
+<section class="apoio"><div class="apoio-card">
+<img class="qr" alt="QR Code para apoiar a Império Digital" src="https://api.qrserver.com/v1/create-qr-code/?size=320x320&amp;margin=8&amp;data=https%3A%2F%2Fimperio-digital-studio.github.io%2Fimperio-digital%2F">
+<div><h2>Apoiar o app ❤️</h2>
+<p>Tudo grátis, sem propaganda e sem recurso bloqueado. Se ajudou, apoie a Império Digital com R$ 5, R$ 10 ou R$ 15 — aponte a câmera para o QR Code ou toque no botão.</p>
+<a class="botao-ouro" href="https://imperio-digital-studio.github.io/imperio-digital/">Apoiar agora</a></div>
+</div></section>
+
+<footer>
+<p>Também no repositório: bots Telegram, extensões de foco e pomodoro, cursos livres e o catálogo de licenças abertas.</p>
 <p><a href="https://imperio-digital-studio.github.io/imperio-digital/">Loja Império Digital — apps grátis</a> · <a href="https://github.com/imperio-digital-studio/imperio-digital-aberto">Código aberto no GitHub</a></p>
-<p>© 2026 Império Digital. Direitos reservados sobre marca, nome e logo. Código original sob MIT, exceções documentadas por pasta.</p></footer>
+<p>© 2026 Império Digital. Direitos reservados sobre marca, nome e logo. Código original sob MIT, exceções documentadas por pasta.</p>
+</footer>
+
+<script>
+var btn=document.getElementById('tema');
+function aplicarTema(escuro){document.body.classList.toggle('escuro',escuro);btn.textContent=escuro?'☀️ Claro':'🌙 Escuro';try{localStorage.setItem('tema-imperio',escuro?'escuro':'claro')}catch(e){}}
+var salvo=null;try{salvo=localStorage.getItem('tema-imperio')}catch(e){}
+aplicarTema(salvo?salvo==='escuro':window.matchMedia('(prefers-color-scheme: dark)').matches);
+btn.addEventListener('click',function(){aplicarTema(!document.body.classList.contains('escuro'))});
+
+var busca=document.getElementById('busca'),cards=[].slice.call(document.querySelectorAll('.card')),catAtual='todos';
+function filtrar(){var q=busca.value.trim().toLowerCase(),visiveis=0;
+cards.forEach(function(c){var okCat=catAtual==='todos'||c.dataset.cat.split(' ').indexOf(catAtual)>-1;
+var okBusca=!q||c.dataset.nome.indexOf(q)>-1||c.querySelector('h3').textContent.toLowerCase().indexOf(q)>-1;
+c.style.display=(okCat&&okBusca)?'':'none';if(okCat&&okBusca)visiveis++;});
+document.getElementById('vazio').style.display=visiveis?'none':'block';}
+busca.addEventListener('input',filtrar);
+document.querySelectorAll('.chip').forEach(function(chip){chip.addEventListener('click',function(){
+document.querySelectorAll('.chip').forEach(function(c){c.classList.remove('ativo')});
+chip.classList.add('ativo');catAtual=chip.dataset.cat;filtrar();});});
+</script>
 </body></html>
