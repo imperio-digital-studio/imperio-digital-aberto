@@ -13,7 +13,7 @@ jobs:
         run: |
           falhou=""
           for t in prototipos/*/test.js; do echo "== $t"; (cd "$(dirname "$t")" && node test.js) || falhou="$falhou $t"; done
-          if [ -n "$falhou" ]; then echo "FALHOU:$falhou"; exit 1; fi
+          if [ -n "$falhou" ]; then echo "::error::FALHOU:$falhou"; exit 1; fi
       - name: Testes Python dos bots e curso
         run: |
           set -e
